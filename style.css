@@ -1,0 +1,2067 @@
+/* ==========================================================================
+   DESIGN SYSTEM & CUSTOM PROPERTIES
+   ========================================================================== */
+:root {
+  /* Light Theme Variables */
+  --bg-primary: #f8fafc;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #f1f5f9;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+  --border-color: #e2e8f0;
+  
+  /* Shared/UI Colors */
+  --accent-color: #6366f1; /* Overridden dynamically by JS color picker */
+  --accent-color-hover: #4f46e5;
+  --accent-color-alpha: rgba(99, 102, 241, 0.1);
+  --success: #10b981;
+  --success-alpha: rgba(16, 185, 129, 0.1);
+  --danger: #ef4444;
+  --danger-hover: #dc2626;
+  --danger-alpha: rgba(239, 68, 68, 0.1);
+  
+  /* Fonts */
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  --font-serif: 'Playfair Display', serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.03);
+  --shadow-premium: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  
+  /* Layout */
+  --header-height: 70px;
+  --border-radius: 12px;
+  
+  /* Base sheet properties */
+  --sheet-bg: #ffffff;
+  --sheet-text: #1e293b;
+  --sheet-border: #e2e8f0;
+}
+
+/* Dark Theme Variables Override */
+html[data-theme="dark"] {
+  --bg-primary: #090d16;
+  --bg-secondary: #111827;
+  --bg-tertiary: #1f2937;
+  --text-primary: #f9fafb;
+  --text-secondary: #d1d5db;
+  --text-muted: #6b7280;
+  --border-color: #374151;
+  
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.2), 0 2px 4px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.1);
+  --shadow-premium: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+  
+  --sheet-border: #e2e8f0; /* Kept light for invoice sheet simulation */
+}
+
+/* Reset and Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Accessible Screen Reader Only Utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+/* ==========================================================================
+   APP HEADER
+   ========================================================================== */
+.app-header {
+  height: var(--header-height);
+  background-color: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logo-icon {
+  font-size: 1.5rem;
+  color: var(--accent-color);
+  background: var(--accent-color-alpha);
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  box-shadow: 0 0 15px var(--accent-color-alpha);
+  transition: all 0.3s ease;
+}
+
+.logo-text h1 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.logo-text span {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: nowrap; /* Force single line header items */
+  flex-shrink: 0;
+}
+
+/* Align Header Elements to same height */
+.app-header .btn {
+  height: 40px;
+  padding: 0 1.25rem;
+}
+
+.app-header .custom-select-wrapper {
+  height: 40px;
+  width: 180px; /* Constrain width of template dropdown in header */
+  flex-shrink: 0;
+}
+
+.app-header .custom-select-trigger {
+  height: 40px;
+  padding: 0 1rem;
+}
+
+.app-header #logoutBtn {
+  height: 40px;
+  padding: 0 1rem;
+  border: 1px solid var(--border-color);
+  background: transparent;
+  color: var(--danger);
+  transition: all 0.2s ease;
+  margin-left: 0.25rem;
+}
+
+.app-header #logoutBtn:hover {
+  background-color: var(--danger-alpha);
+  border-color: var(--danger);
+}
+
+/* Header Responsiveness to prevent squishing and overflow wrapping */
+@media screen and (max-width: 1200px) {
+  .app-header {
+    padding: 0 1rem;
+  }
+}
+
+@media screen and (max-width: 1150px) {
+  .header-logo .logo-text span {
+    display: none; /* Hide subtitle to free up space */
+  }
+  .app-header .btn .btn-text {
+    display: none; /* Hide text label on medium resolutions */
+  }
+  .app-header .btn {
+    width: 40px;
+    padding: 0; /* Make export buttons square icons */
+  }
+  .app-header #logoutBtn {
+    width: 40px;
+    padding: 0;
+    margin-left: 0;
+  }
+}
+
+/* Control Buttons */
+.control-btn {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  width: 40px;
+  height: 40px;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  flex-shrink: 0; /* Prevent squishing in flex container */
+}
+
+.control-btn:hover {
+  border-color: var(--accent-color);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.control-btn:active {
+  transform: translateY(0);
+}
+
+.control-btn.active {
+  border-color: var(--accent-color);
+  background-color: var(--accent-color-alpha);
+  color: var(--accent-color);
+}
+
+/* Theme Toggle specifics */
+html[data-theme="dark"] .icon-light { display: none; }
+html[data-theme="light"] .icon-dark { display: none; }
+
+/* Styled Select Elements */
+.select-wrapper {
+  position: relative;
+}
+
+.styled-select, #currencySelect {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 0.5rem 2.25rem 0.5rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  outline: none;
+  appearance: none;
+  transition: all 0.2s ease;
+}
+
+.styled-select:hover, #currencySelect:hover {
+  border-color: var(--accent-color);
+}
+
+.select-wrapper::after {
+  content: '\f078';
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 900;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+/* Accent Color Picker UI */
+.color-picker-wrapper {
+  position: relative;
+  flex-shrink: 0; /* Prevent squishing */
+}
+
+.picker-container {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+
+.picker-container:hover {
+  border-color: var(--accent-color);
+}
+
+.picker-container input[type="color"] {
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  width: 50px;
+  height: 50px;
+  border: none;
+  cursor: pointer;
+  background: none;
+  opacity: 0.05; /* clickable area but hidden overlay */
+  z-index: 2;
+}
+
+.picker-container i {
+  color: var(--accent-color);
+  font-size: 1rem;
+  z-index: 1;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: var(--border-radius);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  outline: none;
+  white-space: nowrap;
+  flex-shrink: 0; /* Prevent squishing */
+}
+
+.btn-primary {
+  background-color: var(--accent-color);
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(99, 102, 241, 0.2);
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-color-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(99, 102, 241, 0.3);
+}
+
+.btn-secondary {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent-color);
+  background-color: var(--accent-color-alpha);
+  color: var(--accent-color);
+}
+
+.btn-danger-link {
+  background: none;
+  border: none;
+  color: var(--danger);
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: var(--border-radius);
+  transition: all 0.2s ease;
+  font-size: 0.95rem;
+}
+
+.btn-danger-link:hover {
+  background-color: var(--danger-alpha);
+}
+
+.btn-sm {
+  padding: 0.4rem 0.85rem;
+  font-size: 0.8rem;
+  border-radius: 8px;
+}
+
+/* ==========================================================================
+   APP WORKSPACE LAYOUT
+   ========================================================================== */
+.main-container {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 450px 1fr;
+  height: calc(100vh - var(--header-height));
+  overflow: hidden;
+}
+
+/* Editor Panel (Left) */
+.editor-panel {
+  background-color: var(--bg-secondary);
+  border-right: 1px solid var(--border-color);
+  padding: 1.5rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Preview Panel (Right) */
+.preview-panel {
+  background-color: var(--bg-primary);
+  overflow-y: auto;
+  display: flex;
+  justify-content: center;
+  padding: 2.5rem;
+  position: relative;
+}
+
+.preview-scroll-container {
+  width: 100%;
+  max-width: 800px;
+  display: flex;
+  justify-content: center;
+  container-type: inline-size;
+}
+
+/* ==========================================================================
+   FORM CONTROLS & COMPONENTS
+   ========================================================================== */
+.editor-section {
+  background-color: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.section-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.section-title i {
+  color: var(--accent-color);
+}
+
+.section-header-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.parties-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.party-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.party-block h3 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-secondary);
+  border-left: 3px solid var(--accent-color);
+  padding-left: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.form-group label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-primary);
+  padding: 0.6rem 0.8rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px var(--accent-color-alpha);
+}
+
+/* Business Logo Upload & Render Styling */
+.logo-upload-container {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.inv-logo {
+  max-height: 55px;
+  max-width: 180px;
+  object-fit: contain;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+/* Line Items Editor Row */
+.item-row {
+  display: grid;
+  grid-template-columns: 2fr 50px 100px 30px;
+  gap: 0.5rem;
+  align-items: center;
+  background-color: var(--bg-secondary);
+  padding: 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+  animation: slideIn 0.25s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.item-row input {
+  width: 100%;
+  padding: 0.45rem;
+  font-size: 0.8rem;
+  background-color: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  border-radius: 6px;
+  outline: none;
+}
+
+.item-row input:focus {
+  border-color: var(--accent-color);
+  background-color: var(--bg-secondary);
+}
+
+/* Invoice History Manager Panel */
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-height: 160px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.8rem;
+}
+
+.history-item:hover {
+  border-color: var(--accent-color);
+  background-color: var(--accent-color-alpha);
+  transform: translateX(2px);
+}
+
+.history-item.active {
+  border-color: var(--accent-color);
+  background-color: var(--accent-color-alpha);
+  font-weight: 600;
+}
+
+.history-item-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  flex: 1;
+}
+
+.history-item-no {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.history-item-meta {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.history-item-actions {
+  display: flex;
+  align-items: center;
+}
+
+/* ==========================================================================
+   INVOICE SHEET (LIVE PREVIEW CONTAINER)
+   ========================================================================== */
+.invoice-sheet {
+  background-color: var(--sheet-bg);
+  color: var(--sheet-text);
+  width: 210mm;
+  min-height: 297mm;
+  padding: 20mm;
+  box-shadow: var(--shadow-premium);
+  border-radius: 4px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Shared Inner Invoice Typography & Layout */
+.invoice-sheet h1, 
+.invoice-sheet h2, 
+.invoice-sheet h3, 
+.invoice-sheet h4 {
+  color: #0f172a;
+}
+
+/* Common Components in Sheet */
+.inv-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.inv-flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.inv-meta-label {
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 11px;
+  color: #64748b;
+  letter-spacing: 0.5px;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.inv-meta-value {
+  font-weight: 500;
+  color: #1e293b;
+}
+
+/* Table Design on Sheet */
+.inv-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 2rem 0;
+  text-align: left;
+}
+
+.inv-table th {
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  padding: 0.75rem 1rem;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.inv-table td {
+  padding: 1rem;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+}
+
+.inv-table .col-desc { width: 50%; }
+.inv-table .col-qty { width: 12%; text-align: center; }
+.inv-table .col-rate { width: 18%; text-align: right; }
+.inv-table .col-total { width: 20%; text-align: right; font-weight: 600; }
+
+.inv-table-totals {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.inv-total-row {
+  display: grid;
+  grid-template-columns: 150px 120px;
+  text-align: right;
+  font-size: 13px;
+}
+
+.inv-total-row.grand-total {
+  font-size: 18px;
+  font-weight: 700;
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 2px solid #e2e8f0;
+}
+
+.inv-notes-section {
+  border-top: 1px solid #f1f5f9;
+  padding-top: 1.5rem;
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 2rem;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.inv-notes-block h4 {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.5rem;
+  color: #334155;
+  font-weight: 700;
+}
+
+.inv-notes-block p {
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+/* ==========================================================================
+   TEMPLATES STYLING
+   ========================================================================== */
+
+/* 1. MODERN MINIMALIST TEMPLATE */
+.template-modern {
+  font-family: var(--font-sans);
+}
+
+.template-modern .invoice-header {
+  border-bottom: 4px solid var(--accent-color);
+  padding-bottom: 2rem;
+  margin-bottom: 2.5rem;
+}
+
+.template-modern .logo-container h2 {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--accent-color);
+  margin-bottom: 5px;
+}
+
+.template-modern .logo-container p {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.template-modern .invoice-title {
+  text-align: right;
+}
+
+.template-modern .invoice-title h3 {
+  font-size: 28px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.5px;
+  line-height: 1;
+  margin-bottom: 5px;
+  color: #0f172a;
+}
+
+.template-modern .inv-table th {
+  background-color: #f8fafc;
+  color: #334155;
+}
+
+.template-modern .inv-total-row.grand-total {
+  color: var(--accent-color);
+  border-top-color: var(--accent-color);
+}
+
+
+/* 2. CORPORATE ELEGANT TEMPLATE */
+.template-corporate {
+  font-family: var(--font-serif);
+}
+
+.template-corporate .inv-meta-value,
+.template-corporate .inv-table th,
+.template-corporate .inv-total-row,
+.template-corporate .inv-notes-block p {
+  font-family: var(--font-sans);
+}
+
+.template-corporate .invoice-header {
+  background-color: var(--accent-color);
+  color: #ffffff;
+  margin: -20mm -20mm 2.5rem -20mm;
+  padding: 15mm 20mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.template-corporate .invoice-header h1,
+.template-corporate .invoice-header h2,
+.template-corporate .invoice-header p,
+.template-corporate .invoice-header span {
+  color: #ffffff !important;
+}
+
+.template-corporate .logo-container h2 {
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.template-corporate .invoice-title h3 {
+  font-size: 32px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.template-corporate .inv-table th {
+  border-top: 1px solid #1e293b;
+  border-bottom: 1px solid #1e293b;
+  color: #0f172a;
+  background: none;
+}
+
+.template-corporate .inv-total-row.grand-total {
+  border-bottom: 4px double #1e293b;
+  border-top: 1px solid #1e293b;
+  padding-bottom: 4px;
+}
+
+
+/* 3. CREATIVE TECH TEMPLATE */
+.template-creative {
+  font-family: var(--font-sans);
+}
+
+.template-creative::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 8px;
+  background: linear-gradient(90deg, var(--accent-color) 0%, #a855f7 100%);
+}
+
+.template-creative .invoice-header {
+  margin-bottom: 3rem;
+}
+
+.template-creative .logo-container h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.template-creative .invoice-title h3 {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--accent-color);
+  background-color: var(--accent-color-alpha);
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  display: inline-block;
+}
+
+.template-creative .inv-table th {
+  background-color: var(--accent-color);
+  color: #ffffff;
+  border-radius: 4px;
+}
+
+.template-creative .inv-table th:first-child {
+  border-top-left-radius: 6px;
+  border-bottom-left-radius: 6px;
+}
+
+.template-creative .inv-table th:last-child {
+  border-top-right-radius: 6px;
+  border-bottom-right-radius: 6px;
+}
+
+.template-creative .inv-table tr:hover td {
+  background-color: #faf5ff;
+}
+
+.template-creative .inv-total-row.grand-total {
+  background-color: var(--accent-color-alpha);
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  border-top: none;
+  font-weight: 800;
+}
+
+
+/* 4. BOLD EDITORIAL TEMPLATE */
+.template-bold {
+  font-family: var(--font-sans);
+}
+
+.template-bold h1, 
+.template-bold h2, 
+.template-bold h3 {
+  font-family: var(--font-serif);
+}
+
+.template-bold .inv-table th {
+  background-color: transparent;
+  border-bottom: 3px solid #0f172a;
+  color: #0f172a;
+}
+
+.template-bold .inv-total-row.grand-total {
+  border-top: 3px solid #0f172a;
+  color: #0f172a;
+}
+
+
+/* 5. CLASSIC LEDGER TEMPLATE */
+.template-ledger {
+  font-family: var(--font-sans);
+}
+
+.template-ledger .inv-table th {
+  border: 1px solid #000000;
+  background-color: #f1f5f9;
+  color: #000000;
+}
+
+.template-ledger .inv-table td {
+  border: 1px solid #000000;
+}
+
+
+
+/* ==========================================================================
+   RESPONSIVE LAYOUT STYLING
+   ========================================================================== */
+@media screen and (max-width: 1200px) {
+  .main-container {
+    grid-template-columns: 1fr;
+    height: auto;
+    overflow: visible;
+  }
+  
+  .editor-panel {
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+    max-height: none;
+    overflow-y: visible;
+  }
+  
+  .preview-panel {
+    overflow-y: visible;
+    padding: 1.5rem;
+  }
+  
+  .invoice-sheet {
+    width: 100%;
+    min-height: 141.42cqw;
+    height: auto;
+    padding: 10mm;
+  }
+
+  /* Template corporate / royal adjustments for 10mm sheet padding */
+  .template-corporate .invoice-header,
+  .template-royal .invoice-header {
+    margin: -10mm -10mm 2.5rem -10mm;
+    padding: 10mm 10mm;
+  }
+  
+  .template-leftstripe {
+    padding-left: calc(10mm - 10px) !important;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .app-header {
+    flex-direction: column;
+    height: auto;
+    padding: 1rem;
+    gap: 1rem;
+  }
+  
+  .header-controls {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+  
+  .invoice-sheet {
+    padding: 5mm;
+    font-size: 11px;
+  }
+
+  /* Template corporate / royal adjustments for 5mm padding */
+  .template-corporate .invoice-header,
+  .template-royal .invoice-header {
+    margin: -5mm -5mm 2.5rem -5mm;
+    padding: 8mm 5mm;
+  }
+  
+  .template-leftstripe {
+    padding-left: calc(5mm - 10px) !important;
+  }
+  
+  .inv-total-row {
+    grid-template-columns: 100px 80px;
+  }
+  
+  .inv-notes-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ==========================================================================
+   PRINT LAYOUT STYLING
+   ========================================================================== */
+@media print {
+  /* Hide all UI shell and elements */
+  body, html {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    height: auto;
+    overflow: visible;
+  }
+  
+  .app-header,
+  .editor-panel,
+  .btn,
+  #printBtn,
+  #themeToggleBtn,
+  .color-picker-wrapper,
+  .select-wrapper,
+  .auth-overlay,
+  .mobile-nav {
+    display: none !important;
+  }
+  
+  .main-container {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+    grid-template-columns: 1fr !important;
+  }
+  
+  .preview-panel {
+    display: block !important;
+    padding: 0 !important;
+    background-color: #ffffff !important;
+    overflow: visible !important;
+    width: 100% !important;
+    height: auto !important;
+  }
+
+  .preview-scroll-container {
+    max-width: none !important;
+    width: 100% !important;
+  }
+  
+  .invoice-sheet {
+    width: 210mm !important;
+    min-height: 297mm !important;
+    padding: 20mm !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+    background-color: #ffffff !important;
+    page-break-after: avoid;
+    page-break-inside: avoid;
+  }
+  
+  /* Keep background colors printing correctly */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  
+  @page {
+    size: A4;
+    margin: 0;
+  }
+}
+
+/* ==========================================================================
+   AUTHENTICATION OVERLAY STYLING
+   ========================================================================== */
+.auth-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.15) 0%, rgba(9, 13, 22, 0.98) 90%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 1.5rem;
+}
+
+html[data-theme="light"] .auth-overlay {
+  background: radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.1) 0%, rgba(248, 250, 252, 0.98) 90%);
+}
+
+.auth-card {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  width: 100%;
+  max-width: 420px;
+  border-radius: 16px;
+  padding: 2.25rem;
+  box-shadow: var(--shadow-premium);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  animation: authFadeIn 0.3s ease-out;
+}
+
+@keyframes authFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.auth-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.auth-header h2 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.auth-header p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 2px solid var(--border-color);
+  margin-bottom: 0.25rem;
+}
+
+.auth-tab-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.6rem 0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+}
+
+.auth-tab-btn:hover {
+  color: var(--text-primary);
+}
+
+.auth-tab-btn.active {
+  color: var(--accent-color);
+  border-bottom-color: var(--accent-color);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.btn-block {
+  width: 100%;
+  padding: 0.75rem;
+}
+
+.auth-error {
+  background-color: var(--danger-alpha);
+  border: 1px solid var(--danger);
+  color: var(--danger);
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.6rem;
+  border-radius: 8px;
+  line-height: 1.4;
+}
+
+.auth-success {
+  background-color: var(--success-alpha);
+  border: 1px solid var(--success);
+  color: var(--success);
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.6rem;
+  border-radius: 8px;
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   USER DASHBOARD / PROFILE SETTINGS MODAL STYLING
+   ========================================================================== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1100;
+  animation: modalFadeIn 0.2s ease-out;
+  padding: 1.5rem;
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-card {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  width: 100%;
+  max-width: 460px;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: var(--shadow-premium);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.75rem;
+}
+
+.modal-header h2 {
+  font-size: 1.2rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-primary);
+}
+
+.modal-header h2 i {
+  color: var(--accent-color);
+}
+
+.modal-close-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.75rem;
+  cursor: pointer;
+  line-height: 1;
+  transition: color 0.2s ease;
+}
+
+.modal-close-btn:hover {
+  color: var(--text-primary);
+}
+
+.modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.modal-section {
+  border-top: 1px solid var(--border-color);
+  padding-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.modal-section h3 {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-secondary);
+}
+
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Avatar Upload Circle Elements */
+.avatar-upload-section {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding-bottom: 0.25rem;
+}
+
+.avatar-preview-container {
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  border: 2px dashed var(--border-color);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-tertiary);
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.avatar-preview-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar-placeholder {
+  font-size: 2rem;
+  color: var(--text-muted);
+}
+
+.avatar-upload-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  align-items: flex-start;
+}
+
+/* Header Avatar Icon / Image */
+.avatar-sm {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  transition: all 0.2s ease;
+}
+
+.avatar-sm img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar-sm i {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.control-btn:hover .avatar-sm {
+  border-color: var(--accent-color);
+}
+
+/* ==========================================================================
+   MOBILE NAVIGATION & RESPONSIVE TWEAKS
+   ========================================================================== */
+.mobile-nav {
+  display: none;
+}
+
+@media screen and (max-width: 768px) {
+  /* Hide inactive panels on mobile tabs */
+  .editor-panel.hidden,
+  .preview-panel.hidden {
+    display: none !important;
+  }
+  
+  .main-container {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 60px - 145px); /* Header + Bottom Nav offsets */
+    overflow: hidden;
+  }
+  
+  .editor-panel,
+  .preview-panel {
+    height: 100% !important;
+    overflow-y: auto;
+    padding: 1rem;
+    width: 100% !important;
+  }
+  
+  /* Shift footer space so mobileNav does not overlap content */
+  body {
+    padding-bottom: 60px;
+  }
+  
+  .mobile-nav {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    background-color: var(--bg-secondary);
+    border-top: 1px solid var(--border-color);
+    z-index: 999;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+  }
+  
+  .mobile-nav-btn {
+    flex: 1;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-weight: 700;
+    font-size: 0.85rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  
+  .mobile-nav-btn i {
+    font-size: 1.1rem;
+  }
+  
+  .mobile-nav-btn.active {
+    color: var(--accent-color);
+  }
+  
+  /* Make editor lists wrap better */
+  .item-row {
+    grid-template-columns: 1fr 50px 70px 30px;
+    gap: 0.35rem;
+    padding: 0.5rem;
+  }
+  
+  /* Align card modal padding */
+  .modal-card,
+  .auth-card {
+    padding: 1.5rem;
+    border-radius: 12px;
+  }
+}
+
+/* Micro-Interaction Click Bounce Animation */
+@keyframes clickPulse {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(0.92);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.click-animate {
+  animation: clickPulse 0.18s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Custom Dropdown Styling with opening/closing transitions */
+.custom-select-wrapper {
+  position: relative;
+  width: 100%;
+  flex-shrink: 0; /* Prevent squishing */
+}
+
+.custom-select-trigger {
+  width: 100%;
+  display: inline-flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 0.6rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  outline: none;
+  white-space: nowrap;
+}
+
+.custom-select-trigger span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.custom-select-trigger:hover,
+.custom-select-trigger:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px var(--accent-color-alpha);
+}
+
+.custom-select-trigger i {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.custom-select-wrapper.open .custom-select-trigger i {
+  transform: rotate(180deg);
+  color: var(--accent-color);
+}
+
+.custom-select-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  width: 100%;
+  max-height: 220px;
+  overflow-y: auto;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: var(--shadow-premium);
+  z-index: 100;
+  margin: 0;
+  padding: 0.25rem 0;
+  list-style: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px) scale(0.95);
+  transition: opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1), 
+              transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), 
+              visibility 0.2s;
+}
+
+.custom-select-wrapper.open .custom-select-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.custom-select-option {
+  padding: 0.6rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: left;
+}
+
+.custom-select-option:hover {
+  background-color: var(--accent-color-alpha);
+  color: var(--accent-color);
+}
+
+.custom-select-option.active {
+  background-color: var(--accent-color);
+  color: #ffffff;
+}
+
+/* Accessible hidden style */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+/* 6. GLASSMORPHISM GLOSS TEMPLATE */
+.template-glassmorphism {
+  font-family: var(--font-sans);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 250, 252, 0.9) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.06) !important;
+}
+
+.template-glassmorphism .invoice-header {
+  border-bottom: 2px dashed var(--accent-color);
+  padding-bottom: 1.5rem;
+}
+
+.template-glassmorphism .inv-table th {
+  background-color: var(--accent-color-alpha);
+  color: var(--accent-color);
+  border-radius: 8px;
+}
+
+.template-glassmorphism .inv-total-row.grand-total {
+  background-color: var(--accent-color-alpha);
+  padding: 0.75rem;
+  border-radius: 8px;
+  border: 1px solid rgba(99, 102, 241, 0.2);
+}
+
+/* 7. RETRO TERMINAL TEMPLATE */
+.template-retro {
+  font-family: var(--font-mono) !important;
+  color: #1a202c !important;
+  background-color: #f7fafc !important;
+}
+
+.template-retro * {
+  font-family: var(--font-mono) !important;
+  text-transform: uppercase;
+  border-radius: 0 !important;
+}
+
+.template-retro .invoice-header {
+  border-bottom: 2px double #000000;
+  padding-bottom: 1rem;
+}
+
+.template-retro .inv-table {
+  border: 2px solid #000000;
+}
+
+.template-retro .inv-table th {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border-bottom: 2px solid #000000;
+}
+
+.template-retro .inv-table td {
+  border: 1px dashed #000000;
+}
+
+.template-retro .inv-total-row.grand-total {
+  border-top: 2px double #000000;
+  border-bottom: 2px double #000000;
+  font-weight: bold;
+}
+
+/* 8. ROYAL PRESTIGE TEMPLATE */
+.template-royal {
+  font-family: var(--font-serif);
+  color: #1e293b;
+}
+
+.template-royal .invoice-header {
+  background-color: #1e3a8a; /* Deep Royal Navy */
+  color: #ffffff;
+  margin: -20mm -20mm 2.5rem -20mm;
+  padding: 15mm 20mm;
+  border-bottom: 5px solid #d97706; /* Royal Gold Accent */
+}
+
+.template-royal .invoice-header h1,
+.template-royal .invoice-header h2,
+.template-royal .invoice-header p,
+.template-royal .invoice-header span {
+  color: #ffffff !important;
+}
+
+.template-royal .inv-table th {
+  background-color: #1e3a8a;
+  color: #ffffff;
+}
+
+.template-royal .inv-total-row.grand-total {
+  color: #1e3a8a;
+  border-top: 2px solid #d97706;
+  border-bottom: 2px solid #d97706;
+  font-weight: bold;
+}
+
+/* 9. STARTUP CLEAN TEMPLATE */
+.template-startup {
+  font-family: var(--font-sans);
+}
+
+.template-startup::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 8px;
+  background: linear-gradient(90deg, #6366f1 0%, #ec4899 100%); /* Indigo-Pink gradient */
+}
+
+.template-startup .invoice-header h2 {
+  font-weight: 800;
+  background: linear-gradient(90deg, #6366f1 0%, #ec4899 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.template-startup .inv-table th {
+  background-color: #f1f5f9;
+  color: #475569;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.template-startup .inv-total-row.grand-total {
+  background: linear-gradient(90deg, rgba(99, 102, 241, 0.08) 0%, rgba(236, 72, 153, 0.08) 100%);
+  color: #4f46e5;
+  font-weight: 800;
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem;
+}
+
+/* 10. AERO TECHNICAL GRID TEMPLATE */
+.template-aerogrid {
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.template-aerogrid .invoice-header {
+  border-bottom: 1px dotted #64748b;
+  padding-bottom: 1.5rem;
+}
+
+.template-aerogrid .inv-table th, 
+.template-aerogrid .inv-table td {
+  border: 1px dotted #cbd5e1 !important;
+}
+
+.template-aerogrid .inv-table th {
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+.template-aerogrid .inv-total-row.grand-total {
+  border-top: 1px dashed #000000;
+  border-bottom: 1px dashed #000000;
+}
+
+/* 11. MINIMALIST SPLIT LAYOUT TEMPLATE */
+.template-splitsimple {
+  font-family: var(--font-sans);
+}
+
+.template-splitsimple .invoice-header {
+  border-bottom: 1px solid #cbd5e1;
+  padding-bottom: 1.5rem;
+}
+
+.template-splitsimple .inv-table th {
+  background: none;
+  border-bottom: 2px solid #0f172a;
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.template-splitsimple .inv-total-row.grand-total {
+  border-top: 2px solid #0f172a;
+  font-weight: 800;
+}
+
+/* 12. LEFT ACCENT STRIPE TEMPLATE */
+.template-leftstripe {
+  font-family: var(--font-sans);
+  border-left: 10px solid var(--accent-color) !important;
+  padding-left: calc(20mm - 10px) !important;
+}
+
+.template-leftstripe .inv-table th {
+  background-color: var(--accent-color);
+  color: #ffffff;
+}
+
+.template-leftstripe .inv-total-row.grand-total {
+  color: var(--accent-color);
+  border-top: 2px solid var(--accent-color);
+}
+
+/* 13. BESPOKE SIGNATURE EDITION TEMPLATE */
+.template-signature {
+  font-family: var(--font-serif);
+}
+
+.template-signature .invoice-header {
+  border-bottom: 1px solid var(--accent-color);
+  padding-bottom: 2rem;
+  text-align: center;
+}
+
+.template-signature .invoice-header .logo-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.template-signature .invoice-title {
+  margin-top: 1rem;
+}
+
+.template-signature .inv-table th {
+  border-bottom: 1px solid #000000;
+  color: #000000;
+  font-style: italic;
+  background: none;
+}
+
+.template-signature .inv-total-row.grand-total {
+  border-top: 1px solid #000000;
+  border-bottom: 1px solid #000000;
+  font-style: italic;
+}
+
+/* 14. HIGH-DENSITY CLEAN TEMPLATE */
+.template-compact {
+  font-family: var(--font-sans);
+  padding: 10mm !important;
+  font-size: 11px;
+}
+
+.template-compact .invoice-header {
+  margin-bottom: 1rem;
+}
+
+.template-compact .inv-table th,
+.template-compact .inv-table td {
+  padding: 0.35rem 0.5rem;
+}
+
+.template-compact .inv-notes-section {
+  margin-top: 1rem;
+  gap: 1rem;
+}
+
+/* 15. VINTAGE PARCHMENT LEDGER TEMPLATE */
+.template-vintage {
+  font-family: var(--font-serif);
+  background-color: #fbf6ef !important; /* Parchment cream background */
+  color: #2c251e !important;
+}
+
+.template-vintage .inv-meta-label,
+.template-vintage .inv-meta-value,
+.template-vintage .inv-table th,
+.template-vintage .inv-table td,
+.template-vintage .inv-total-row,
+.template-vintage .inv-notes-block p {
+  color: #2c251e !important;
+}
+
+.template-vintage .inv-table {
+  border: 1px solid #2c251e;
+}
+
+.template-vintage .inv-table th {
+  background-color: #eae0d5;
+  border-bottom: 1px solid #2c251e;
+  border-right: 1px solid #2c251e;
+}
+
+.template-vintage .inv-table td {
+  border-right: 1px solid #2c251e;
+  border-bottom: 1px solid #2c251e;
+}
+
+.template-vintage .inv-total-row.grand-total {
+  border-top: 3px double #2c251e;
+  border-bottom: 3px double #2c251e;
+}
+
+/* 16. MODERN BLOCK GRID TEMPLATE */
+.template-moderngrid {
+  font-family: var(--font-sans);
+}
+
+.template-moderngrid .inv-grid-2 > div {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.template-moderngrid .inv-table th {
+  background-color: #0f172a;
+  color: #ffffff;
+}
+
+.template-moderngrid .inv-total-row.grand-total {
+  background-color: #0f172a;
+  color: #ffffff;
+  padding: 0.75rem;
+  border-radius: 8px;
+}
+
+/* 17. DOTTED FREELANCE TEMPLATE */
+.template-dotted {
+  font-family: var(--font-sans);
+}
+
+.template-dotted .invoice-header {
+  border-bottom: 2px dotted var(--accent-color);
+  padding-bottom: 1.5rem;
+}
+
+.template-dotted .inv-table th {
+  background-color: transparent;
+  border-bottom: 2px dotted var(--accent-color);
+  color: var(--accent-color);
+}
+
+.template-dotted .inv-table td {
+  border-bottom: 1px dotted #cbd5e1;
+}
+
+.template-dotted .inv-total-row.grand-total {
+  border-top: 2px dotted var(--accent-color);
+  color: var(--accent-color);
+  font-weight: 800;
+}
+
+
+/* 19. BORDERLESS ELEGANCE TEMPLATE */
+.template-borderless {
+  font-family: var(--font-sans);
+}
+
+.template-borderless .inv-table {
+  border-collapse: collapse;
+}
+
+.template-borderless .inv-table th {
+  background-color: transparent;
+  border-bottom: 2px solid #f1f5f9;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.template-borderless .inv-table tr:nth-child(even) td {
+  background-color: #f8fafc;
+}
+
+.template-borderless .inv-table td {
+  border: none;
+}
+
+.template-borderless .inv-total-row.grand-total {
+  border-top: 2px solid #0f172a;
+  font-weight: 800;
+}
+
+/* 20. CREATIVE FREELANCER BADGE TEMPLATE */
+.template-creativefreelancer {
+  font-family: var(--font-sans);
+}
+
+.template-creativefreelancer .invoice-title h3 {
+  background-color: var(--accent-color);
+  color: #ffffff;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 700;
+  display: inline-block;
+}
+
+.template-creativefreelancer .inv-table th {
+  background-color: var(--accent-color-alpha);
+  color: var(--accent-color);
+}
+
+.template-creativefreelancer .inv-total-row.grand-total {
+  color: var(--accent-color);
+  border-top: 3px double var(--accent-color);
+}
+

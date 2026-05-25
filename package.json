@@ -1,0 +1,13 @@
+{
+  "name": "invoice-generator",
+  "version": "1.0.0",
+  "description": "Premium static Invoice Generator Studio with live preview, custom templates, and print-ready options.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0"
+  }
+}

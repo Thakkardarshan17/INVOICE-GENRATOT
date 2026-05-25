@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Generate professional, print-ready PDF invoices instantly with custom templates, automatic calculations, and dark/light modes.">
+  <title>Premium Invoice Generator</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons (for interactive look) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Authentication Gating Overlay -->
+  <div id="authOverlay" class="auth-overlay">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="logo-icon"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+        <h2>InvoiceCraft Studio</h2>
+        <p>Access your billing dashboard</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button id="tabLogin" class="auth-tab-btn active">Sign In</button>
+        <button id="tabRegister" class="auth-tab-btn">Create Account</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="auth-form">
+        <div class="form-group">
+          <label for="loginEmail">Email Address</label>
+          <input type="email" id="loginEmail" placeholder="you@example.com" required>
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="••••••••" required>
+        </div>
+        <div id="loginError" class="auth-error" style="display: none;"></div>
+        <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" class="auth-form" style="display: none;">
+        <div class="form-group">
+          <label for="registerName">Full Name</label>
+          <input type="text" id="registerName" placeholder="John Doe" required>
+        </div>
+        <div class="form-group">
+          <label for="registerEmail">Email Address</label>
+          <input type="email" id="registerEmail" placeholder="you@example.com" required>
+        </div>
+        <div class="form-group">
+          <label for="registerPassword">Password</label>
+          <input type="password" id="registerPassword" placeholder="Minimum 6 characters" required>
+          <span style="font-size: 0.7rem; color: var(--text-muted); margin-top: 2px;">Must include at least 1 letter and 1 number.</span>
+        </div>
+        <div class="form-group">
+          <label for="registerConfirmPassword">Confirm Password</label>
+          <input type="password" id="registerConfirmPassword" placeholder="••••••••" required>
+        </div>
+        <div id="registerError" class="auth-error" style="display: none;"></div>
+        <div id="registerSuccess" class="auth-success" style="display: none;">Account created! Please sign in.</div>
+        <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- App Wrapper (hidden until login) -->
+  <div id="appContainer" style="display: none;">
+
+    <!-- App Header -->
+    <header class="app-header">
+      <div class="header-logo">
+        <div class="logo-icon"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+        <div class="logo-text">
+          <h1>InvoiceCraft</h1>
+          <span>Premium Invoice Studio</span>
+        </div>
+      </div>
+      <div class="header-controls">
+        <!-- Theme Switcher -->
+        <button id="themeToggleBtn" class="control-btn" title="Toggle Dark/Light Mode" aria-label="Toggle Theme">
+          <i class="fa-solid fa-sun icon-light"></i>
+          <i class="fa-solid fa-moon icon-dark"></i>
+        </button>
+
+        <!-- History Toggle Button -->
+      <button id="historyToggleBtn" class="control-btn" title="Toggle Invoice History" aria-label="Toggle History">
+        <i class="fa-solid fa-clock-rotate-left"></i>
+      </button>
+
+      <!-- Profile Button -->
+      <button id="profileBtn" class="control-btn" title="User Profile Settings" aria-label="Profile Settings">
+        <div id="profileAvatarHeader" class="avatar-sm">
+          <i class="fa-solid fa-user"></i>
+        </div>
+      </button>
+      
+      <!-- Template Selector -->
+      <div id="templateSelectWrapper" class="custom-select-wrapper">
+        <button id="templateSelectTrigger" class="custom-select-trigger" aria-label="Select Template" aria-haspopup="listbox" aria-expanded="false">
+          <span id="templateSelectLabel">Modern Minimalist</span>
+          <i class="fa-solid fa-chevron-down"></i>
+        </button>
+        <ul id="templateSelectMenu" class="custom-select-menu" role="listbox">
+          <li class="custom-select-option active" data-value="modern" role="option" aria-selected="true">Modern Minimalist</li>
+          <li class="custom-select-option" data-value="corporate" role="option" aria-selected="false">Corporate Elegant</li>
+          <li class="custom-select-option" data-value="creative" role="option" aria-selected="false">Creative Tech</li>
+          <li class="custom-select-option" data-value="bold" role="option" aria-selected="false">Bold Editorial</li>
+          <li class="custom-select-option" data-value="ledger" role="option" aria-selected="false">Classic Ledger</li>
+          <li class="custom-select-option" data-value="glassmorphism" role="option" aria-selected="false">Glassmorphism Gloss</li>
+          <li class="custom-select-option" data-value="retro" role="option" aria-selected="false">Retro Terminal</li>
+          <li class="custom-select-option" data-value="royal" role="option" aria-selected="false">Royal Prestige</li>
+          <li class="custom-select-option" data-value="startup" role="option" aria-selected="false">Startup Clean</li>
+          <li class="custom-select-option" data-value="aerogrid" role="option" aria-selected="false">Aero Technical Grid</li>
+          <li class="custom-select-option" data-value="splitsimple" role="option" aria-selected="false">Minimalist Split Layout</li>
+          <li class="custom-select-option" data-value="leftstripe" role="option" aria-selected="false">Left Accent Stripe</li>
+          <li class="custom-select-option" data-value="signature" role="option" aria-selected="false">Bespoke Signature Edition</li>
+          <li class="custom-select-option" data-value="compact" role="option" aria-selected="false">High-Density Clean</li>
+          <li class="custom-select-option" data-value="vintage" role="option" aria-selected="false">Vintage Parchment Ledger</li>
+          <li class="custom-select-option" data-value="moderngrid" role="option" aria-selected="false">Modern Block Grid</li>
+          <li class="custom-select-option" data-value="dotted" role="option" aria-selected="false">Dotted Freelance</li>
+          <li class="custom-select-option" data-value="borderless" role="option" aria-selected="false">Borderless Elegance</li>
+          <li class="custom-select-option" data-value="creativefreelancer" role="option" aria-selected="false">Creative Freelancer Badge</li>
+        </ul>
+        <select id="templateSelect" class="sr-only">
+          <option value="modern">Modern Minimalist</option>
+          <option value="corporate">Corporate Elegant</option>
+          <option value="creative">Creative Tech</option>
+          <option value="bold">Bold Editorial</option>
+          <option value="ledger">Classic Ledger</option>
+          <option value="glassmorphism">Glassmorphism Gloss</option>
+          <option value="retro">Retro Terminal</option>
+          <option value="royal">Royal Prestige</option>
+          <option value="startup">Startup Clean</option>
+          <option value="aerogrid">Aero Technical Grid</option>
+          <option value="splitsimple">Minimalist Split Layout</option>
+          <option value="leftstripe">Left Accent Stripe</option>
+          <option value="signature">Bespoke Signature Edition</option>
+          <option value="compact">High-Density Clean</option>
+          <option value="vintage">Vintage Parchment Ledger</option>
+          <option value="moderngrid">Modern Block Grid</option>
+          <option value="dotted">Dotted Freelance</option>
+          <option value="borderless">Borderless Elegance</option>
+          <option value="creativefreelancer">Creative Freelancer Badge</option>
+        </select>
+      </div>
+
+        <!-- Accent Color Picker -->
+        <div class="color-picker-wrapper">
+          <label for="colorPicker" class="sr-only">Accent Color</label>
+          <div class="picker-container">
+            <input type="color" id="colorPicker" value="#6366f1" title="Choose Accent Color">
+            <i class="fa-solid fa-palette"></i>
+          </div>
+        </div>
+
+        <!-- Export Buttons -->
+        <button id="resetBtn" class="btn btn-secondary" title="Reset Defaults">
+          <i class="fa-solid fa-rotate-left"></i> <span class="btn-text">Reset Defaults</span>
+        </button>
+        <button id="saveBtn" class="btn btn-secondary" title="Save Invoice">
+          <i class="fa-solid fa-floppy-disk"></i> <span class="btn-text">Save Invoice</span>
+        </button>
+        <button id="printBtn" class="btn btn-primary" title="Print / Save PDF">
+          <i class="fa-solid fa-print"></i> <span class="btn-text">Print / Save PDF</span>
+        </button>
+        <button id="logoutBtn" class="btn btn-danger-link" title="Log Out">
+          <i class="fa-solid fa-right-from-bracket"></i> <span class="btn-text">Logout</span>
+        </button>
+      </div>
+    </header>
+
+  <!-- Main Container -->
+  <main class="main-container">
+    
+    <!-- Left Panel: Editor -->
+    <section class="editor-panel" aria-label="Invoice Details Editor">
+      
+      <!-- Section: Invoice History -->
+      <div id="historySection" class="editor-section">
+        <div class="section-header-flex">
+          <h2 class="section-title" style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;"><i class="fa-solid fa-clock-rotate-left"></i> Invoice History</h2>
+          <button id="newInvoiceBtn" class="btn btn-secondary btn-sm"><i class="fa-solid fa-file-circle-plus"></i> New</button>
+        </div>
+        <div id="historyContainer" class="history-list">
+          <!-- Saved invoices will load here -->
+        </div>
+      </div>
+      
+      <!-- Section: Invoice Metadata -->
+      <div class="editor-section">
+        <h2 class="section-title"><i class="fa-solid fa-circle-info"></i> Invoice Info</h2>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="invoiceNo">Invoice Number</label>
+            <input type="text" id="invoiceNo" placeholder="INV-0001" value="INV-2026-001">
+          </div>
+          <div class="form-group">
+            <label for="currencySelect">Currency</label>
+            <div id="currencySelectWrapper" class="custom-select-wrapper">
+              <button id="currencySelectTrigger" class="custom-select-trigger" type="button" aria-label="Select Currency" aria-haspopup="listbox" aria-expanded="false">
+                <span id="currencySelectLabel">INR (₹)</span>
+                <i class="fa-solid fa-chevron-down"></i>
+              </button>
+              <ul id="currencySelectMenu" class="custom-select-menu" role="listbox">
+                <li class="custom-select-option active" data-value="INR" role="option" aria-selected="true">INR (₹)</li>
+                <li class="custom-select-option" data-value="USD" role="option" aria-selected="false">USD ($)</li>
+                <li class="custom-select-option" data-value="EUR" role="option" aria-selected="false">EUR (€)</li>
+                <li class="custom-select-option" data-value="GBP" role="option" aria-selected="false">GBP (£)</li>
+                <li class="custom-select-option" data-value="JPY" role="option" aria-selected="false">JPY (¥)</li>
+                <li class="custom-select-option" data-value="CAD" role="option" aria-selected="false">CAD (C$)</li>
+                <li class="custom-select-option" data-value="AUD" role="option" aria-selected="false">AUD (A$)</li>
+              </ul>
+              <select id="currencySelect" class="sr-only">
+                <option value="INR" selected>INR (₹)</option>
+                <option value="USD">USD ($)</option>
+                <option value="EUR">EUR (€)</option>
+                <option value="GBP">GBP (£)</option>
+                <option value="JPY">JPY (¥)</option>
+                <option value="CAD">CAD (C$)</option>
+                <option value="AUD">AUD (A$)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="dateIssue">Date of Issue</label>
+            <input type="date" id="dateIssue">
+          </div>
+          <div class="form-group">
+            <label for="dateDue">Due Date</label>
+            <input type="date" id="dateDue">
+          </div>
+        </div>
+      </div>
+
+      <!-- Section: Sender & Recipient -->
+      <div class="editor-section">
+        <h2 class="section-title"><i class="fa-solid fa-users"></i> Parties</h2>
+        
+        <div class="parties-grid">
+          <!-- Sender details -->
+          <div class="party-block">
+            <h3>From (Issuer)</h3>
+            <div class="form-group">
+              <label>Business Logo</label>
+              <div class="logo-upload-container">
+                <input type="file" id="logoInput" accept="image/*" class="sr-only">
+                <button type="button" id="logoUploadBtn" class="btn btn-secondary btn-sm">
+                  <i class="fa-solid fa-cloud-arrow-up"></i> Upload Logo
+                </button>
+                <button type="button" id="logoRemoveBtn" class="btn btn-danger-link btn-sm" style="display: none;">
+                  Remove
+                </button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="senderName">Business Name</label>
+              <input type="text" id="senderName" placeholder="Acme Corporation">
+            </div>
+            <div class="form-group">
+              <label for="senderEmail">Email Address</label>
+              <input type="email" id="senderEmail" placeholder="billing@acme.com">
+            </div>
+            <div class="form-group">
+              <label for="senderPhone">Phone</label>
+              <input type="tel" id="senderPhone" placeholder="+1 (555) 019-9000">
+            </div>
+            <div class="form-group">
+              <label for="senderAddress">Address</label>
+              <textarea id="senderAddress" rows="3" placeholder="123 Business Rd, Suite 100&#10;New York, NY 10001"></textarea>
+            </div>
+          </div>
+
+          <!-- Client details -->
+          <div class="party-block">
+            <h3>To (Client)</h3>
+            <div class="form-group">
+              <label for="clientName">Client Name / Company</label>
+              <input type="text" id="clientName" placeholder="Wayne Enterprises">
+            </div>
+            <div class="form-group">
+              <label for="clientEmail">Client Email</label>
+              <input type="email" id="clientEmail" placeholder="finance@wayne.com">
+            </div>
+            <div class="form-group">
+              <label for="clientPhone">Client Phone</label>
+              <input type="tel" id="clientPhone" placeholder="+1 (555) 012-3456">
+            </div>
+            <div class="form-group">
+              <label for="clientAddress">Client Address</label>
+              <textarea id="clientAddress" rows="3" placeholder="1007 Mountain Drive&#10;Gotham City, NJ 07001"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section: Line Items -->
+      <div class="editor-section">
+        <div class="section-header-flex">
+          <h2 class="section-title"><i class="fa-solid fa-list-check"></i> Line Items</h2>
+          <button id="addItemBtn" class="btn btn-secondary btn-sm"><i class="fa-solid fa-plus"></i> Add Item</button>
+        </div>
+        
+        <div id="itemsContainer" class="items-editor-list">
+          <!-- Items will be injected here by Javascript -->
+        </div>
+      </div>
+
+      <!-- Section: Pricing Summary Settings -->
+      <div class="editor-section">
+        <h2 class="section-title"><i class="fa-solid fa-calculator"></i> Taxes & Discounts</h2>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="discountRate">Discount (%)</label>
+            <input type="number" id="discountRate" min="0" max="100" step="0.1" value="0">
+          </div>
+          <div class="form-group">
+            <label for="taxRate">Tax Rate (%)</label>
+            <input type="number" id="taxRate" min="0" max="100" step="0.1" value="10">
+          </div>
+        </div>
+      </div>
+
+      <!-- Section: Notes & Terms -->
+      <div class="editor-section">
+        <h2 class="section-title"><i class="fa-solid fa-paragraph"></i> Notes & Payment Info</h2>
+        <div class="form-group">
+          <label for="paymentTerms">Payment Terms</label>
+          <input type="text" id="paymentTerms" placeholder="Net 30, due upon receipt" value="Net 30">
+        </div>
+        <div class="form-group">
+          <label for="paymentInstructions">Payment Instructions / Bank Details</label>
+          <textarea id="paymentInstructions" rows="3" placeholder="Bank: Stellar Trust Bank&#10;Routing: 123456789&#10;Account: 9876543210"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="invoiceNotes">Additional Notes</label>
+          <textarea id="invoiceNotes" rows="2" placeholder="Thank you for your business!"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Panel: Live A4 Preview -->
+    <section class="preview-panel" aria-label="Invoice Print Preview">
+      <div class="preview-scroll-container">
+        <!-- A4 Page Simulation Sheet -->
+        <article id="invoiceSheet" class="invoice-sheet template-modern">
+          <!-- Loaded dynamically via js based on the selected template -->
+        </article>
+      </div>
+    </section>
+
+  </main>
+  
+    <!-- Mobile Navigation Bar -->
+    <nav id="mobileNav" class="mobile-nav">
+      <button id="mobileNavEdit" class="mobile-nav-btn active">
+        <i class="fa-solid fa-pen-to-square"></i> Edit
+      </button>
+      <button id="mobileNavPreview" class="mobile-nav-btn">
+        <i class="fa-solid fa-eye"></i> Preview
+      </button>
+    </nav>
+
+  </div> <!-- /appContainer -->
+
+  <!-- Profile Settings Modal -->
+  <div id="profileModal" class="modal-overlay" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2><i class="fa-solid fa-user-gear"></i> Profile Settings</h2>
+        <button id="closeProfileBtn" class="modal-close-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <!-- Part 1: Avatar -->
+        <div class="avatar-upload-section">
+          <div class="avatar-preview-container">
+            <img id="avatarPreview" src="" alt="User Avatar" style="display: none;">
+            <div id="avatarPlaceholder" class="avatar-placeholder"><i class="fa-solid fa-user"></i></div>
+          </div>
+          <div class="avatar-upload-controls">
+            <input type="file" id="avatarInput" accept="image/*" class="sr-only">
+            <button id="avatarUploadBtn" class="btn btn-secondary btn-sm">Upload Picture</button>
+            <button id="avatarRemoveBtn" class="btn btn-danger-link btn-sm" style="display: none;">Remove</button>
+          </div>
+        </div>
+        
+        <!-- Part 2: Personal Details -->
+        <div class="modal-section">
+          <h3>Personal Details</h3>
+          <form id="profileDetailsForm" class="modal-form">
+            <div class="form-group">
+              <label for="profileName">Full Name</label>
+              <input type="text" id="profileName" required>
+            </div>
+            <div class="form-group">
+              <label for="profileEmail">Email Address</label>
+              <input type="email" id="profileEmail" required>
+            </div>
+            <div id="profileDetailsError" class="auth-error" style="display: none;"></div>
+            <div id="profileDetailsSuccess" class="auth-success" style="display: none;">Profile updated!</div>
+            <button type="submit" class="btn btn-primary btn-sm">Save Details</button>
+          </form>
+        </div>
+        
+        <!-- Part 3: Reset Password -->
+        <div class="modal-section">
+          <h3>Change Password</h3>
+          <form id="profilePasswordForm" class="modal-form">
+            <div class="form-group">
+              <label for="currentPassword">Current Password</label>
+              <input type="password" id="currentPassword" required>
+            </div>
+            <div class="form-group">
+              <label for="newPassword">New Password</label>
+              <input type="password" id="newPassword" placeholder="Minimum 6 characters" required>
+            </div>
+            <div class="form-group">
+              <label for="confirmNewPassword">Confirm New Password</label>
+              <input type="password" id="confirmNewPassword" required>
+            </div>
+            <div id="profilePasswordError" class="auth-error" style="display: none;"></div>
+            <div id="profilePasswordSuccess" class="auth-success" style="display: none;">Password changed successfully!</div>
+            <button type="submit" class="btn btn-primary btn-sm">Change Password</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
